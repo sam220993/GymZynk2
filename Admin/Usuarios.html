@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios-GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+<body>
+
+    <header class="encabezado-negro header-flotante">
+        <h1 class="titulo-gym titulo-acomodado">
+            <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span> 
+        </h1>
+        <br>
+        <hr>
+      <br>
+        <nav class="barra-navegacion">
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'indexAdmin.html')">Inicio</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'inventario.html')">Inventario</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Usuarios.html')" style="color: #FFD700;">Usuarios</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'venta.html')">Ventanilla</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'transaciones.html')">Transaciónes</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Ayuda.html')">Ayuda</a>
+            <a class="enlace-nav-rojo" onclick="redirigirPagina(event, '../Extras/login.html')">Cerrar sesión</a>
+        </nav>
+    </header>
+    
+    <div class="tabla-encabezado">
+        <strong class="texto-subtitulo">Usuarios Administradores</strong>
+        <table class="tabla-gym">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Permisos de cuenta</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Numero de teléfono</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Administrador</td>
+                    <td>Leo</td>
+                    <td>@gmail.com</td>
+                    <td>121223</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+        <div class="tabla-encabezado">
+            <strong class="texto-subtitulo">Usuarios de GymZink</strong>
+            <table class="tabla-gym">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Membresia Activa</th>
+                        <th>Dias de Membresia</th>
+                        <th>Correo</th>
+                        <th>Numero de teléfono</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Leo</td>
+                        <td>Si</td>
+                        <td>30</td>
+                        <td>@gmail.com</td>
+                        <td>121223</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <script src="../js/scripts.js"></script>
+</body>
+</html>

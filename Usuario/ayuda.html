@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+<body class="fondo-negro">
+
+    <header class="encabezado-negro header-flotante">
+        <div class="fila-logo">
+            <h1 class="titulo-gym titulo-acomodado">
+                <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span>
+            </h1>
+            <img src="../img/MonitoF.png" class="imagen-encabezado" alt="Perfil">
+        </div>
+        <br>
+        <hr>
+        <br>
+        <nav class="barra-navegacion">
+            <a href="index.html" class="enlace-nav">Inicio</a>
+            <a href="horarios.html" class="enlace-nav">Horarios</a>
+            <a href="rutinas.html" class="enlace-nav">Rutinas recomendadas</a>
+            <a href="membresiauser.html" class="enlace-nav">Membresía</a>
+            <a href="Ajustes.html" class="enlace-nav">Ajustes</a>
+            <a href="ayuda.html" class="enlace-nav" style="color: #FFD700;">Ayuda</a>
+            <a href="login.html" class="enlace-nav-rojo">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <br>
+ <div class="contenedor-tarjetas">
+        <div class="tarjeta-gym tarjeta-menu">
+            <div class="centrar-texto">
+                <h2 onclick="redirigirPagina(event, 'Ajustes.html')">Perfil</h2>
+                <br>
+                <h2 onclick="redirigirPagina(event, 'membresiauser.html')">Membresía</h2>
+                <br>
+                <h2 onclick="redirigirPagina(event, 'ayuda.html')">Ayuda</h2>
+                <br>
+                <h2 class="texto-rojo" onclick="redirigirPagina(event, '../Extras/login.html')">Cerrar sesión</h2>
+            </div>
+        </div>
+    <div class="tarjeta-gym tarjeta-expandida">
+        <div class="centrar-texto">
+            
+            <strong class="texto-subtitulo-amarillo" style="color: #000000; font-size: 32px;">Centro de Ayuda y Soporte</strong>
+            
+            <p style="font-size: 18px; color: #333333; line-height: 1.5; margin-top: 15px;">
+                ¿Tienes algún problema con tu cuenta, la plataforma o tu membresía? ¡No te preocupes! En GymZink estamos aquí para apoyarte para que no pierdas ni un solo día de tu racha.
+            </p>
+            
+            <br>
+            
+            <img src="../img/MonitoConLupa.png" alt="Soporte Técnico" style="width: 220px; height: auto; margin: 20px auto; display: block;">
+            
+            <br>
+            
+            <strong class="texto-subtitulo" style="font-size: 22px;">Contacta a nuestro servicio técnico:</strong>
+            
+            <div style="background-color: #f9f9f9; border: 2px solid #FFD700; border-radius: 10px; padding: 15px; margin-top: 15px; display: inline-block;">
+                <span style="font-size: 24px; font-weight: bold; letter-spacing: 1px;">📞 56 41380956</span>
+            </div>
+            
+            <p style="margin-top: 25px; color: #666666; font-size: 16px;">
+                Escríbenos o llámanos. Trataremos de resolver tu problema lo más rápido posible para que puedas seguir entrenando.
+            </p>
+
+        </div>
+    </div>
+ </div>
+    <script src="../js/scripts.js"></script>
+</body>
+</html>

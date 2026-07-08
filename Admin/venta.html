@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto de Venta - GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+<body class="fondo-negro">
+
+    <header class="encabezado-negro header-flotante">
+        <div class="fila-logo">
+            <h1 class="titulo-gym titulo-acomodado">
+                <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span>
+            </h1>
+            <img src="img/monito2.png" class="imagen-encabezado" alt="Perfil">
+        </div>
+        <br>
+        <hr class="blanco-hr">
+        <nav class="barra-navegacion">
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'indexAdmin.html')">Inicio</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'inventario.html')">Inventario</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Usuarios.html')">Usuarios</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'venta.html')" style="color: #FFD700;">Ventanilla</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'transaciones.html')">Transaciónes</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Ayuda.html')">Ayuda</a>
+            <a class="enlace-nav-rojo" onclick="redirigirPagina(event, '../Extras/login.html')">Cerrar sesión</a>
+        </nav>
+    </header>
+    
+    <br>
+    <h2 class="titulo-seccion">Punto de Venta</h2>
+
+    <div class="contenedor-tarjetas" style="align-items: flex-start;">
+        
+        <div class="tarjeta-gym" style="max-width: 65%; width: 100%;">
+            
+            <strong class="texto-subtitulo">Añadir Producto</strong>
+            
+            <label for="producto" class="label-gym">Selecciona un producto:</label>
+            <select id="producto" class="input-gym">
+                <option value="1">Proteína Whey 1kg - $850.00</option>
+                <option value="2">Agua Embotellada 1L - $20.00</option>
+                <option value="3">Barra Energética - $35.00</option>
+            </select>
+            <button class="btn-gym btn-negro" style="width: auto;">Añadir a la lista</button>
+
+            <hr class="blanco-hr" style="background-color: #cccccc;">
+
+            <table class="tabla-gym">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Proteína Whey 1kg</td>
+                        <td>1</td>
+                        <td>$850.00</td>
+                        <td>$850.00</td>
+                    </tr>
+                    <tr>
+                        <td>Agua Embotellada 1L</td>
+                        <td>2</td>
+                        <td>$20.00</td>
+                        <td>$40.00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: right; margin-top: 20px;">
+                <strong class="texto-subtitulo" style="font-size: 30px;">Total: $890.00</strong>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button class="btn-gym btn-negro">Deshacer</button>
+                <button class="btn-gym btn-amarillo">Realizar Venta</button>
+            </div>
+        </div>
+
+        <div class="tarjeta-degradado" style="max-width: 30%; width: 100%;">
+            <strong class="texto-subtitulo-amarillo centrar-texto" style="color: black;">Producto Seleccionado</strong>
+            
+            <div class="centrar-texto">
+                <div style="width: 150px; height: 150px; background-color: #ffffff; border: 2px solid #E6C200; border-radius: 10px; margin: 0 auto; line-height: 150px;">
+                    [Imagen Producto]
+                </div>
+            </div>
+            
+            <br>
+            <strong class="texto-subtitulo centrar-texto" style="margin-bottom: 5px;">Proteína Whey 1kg</strong>
+            <p class="centrar-texto" style="font-size: 22px; margin: 5px 0;"><strong>$850.00</strong></p>
+            <p class="centrar-texto" style="color: #444;">Sabor chocolate. Excelente para recuperación muscular después del entrenamiento.</p>
+            <p class="centrar-texto" style="color: red;"><strong>Stock disponible: 15</strong></p>
+        </div>
+
+    </div>
+
+    <script src="../js/scripts.js"></script>
+</body>
+</html>

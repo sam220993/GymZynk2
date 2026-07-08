@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Membresía - GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+<body class="fondo-negro">
+
+    <header class="encabezado-negro header-flotante">
+        <div class="fila-logo">
+            <h1 class="titulo-gym titulo-acomodado">
+                <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span>
+            </h1>
+            <img src="../img/MonitoF.png" class="imagen-encabezado" alt="Perfil">
+        </div>
+        <br>
+        <hr>
+        <br>
+        <nav class="barra-navegacion">
+            <a href="index.html" class="enlace-nav">Inicio</a>
+            <a href="horarios.html" class="enlace-nav">Horarios</a>
+            <a href="rutinas.html" class="enlace-nav">Rutinas recomendadas</a>
+            <a href="membresiauser.html" class="enlace-nav" style="color: #FFD700;">Membresía</a>
+            <a href="Ajustes.html" class="enlace-nav">Ajustes</a>
+            <a href="ayuda.html" class="enlace-nav">Ayuda</a>
+            <a href="login.html" class="enlace-nav-rojo">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <br>
+    
+    <div class="contenedor-tarjetas" style="align-items: flex-start;">
+        
+        <div class="tarjeta-gym tarjeta-menu">
+            <div class="centrar-texto">
+                <h2 onclick="redirigirPagina(event, 'Ajustes.html')">Perfil</h2>
+            <br>
+            <h2 onclick="redirigirPagina(event, 'membresiauser.html')">Membresía</h2>
+            <br>
+            <h2 onclick="redirigirPagina(event, 'ayuda.html')">Ayuda</h2>
+            <br>
+            <h2 class="texto-rojo">Cerrar sesión</h2>
+            </div>
+        </div>
+
+        <div class="tarjeta-gym tarjeta-expandida">
+            
+            <div class="centrar-texto">
+                <strong class="texto-subtitulo-amarillo" style="color: #000000; font-size: 32px;">Mi Membresía Actual</strong>
+                
+                <img src="../img/MonitoF.png" alt="Mascota GymZink" style="width: 180px; height: auto; margin: 20px auto; display: block;">
+                
+                <p style="font-size: 18px; color: #333333; margin-bottom: 30px;">
+                    ¡Gracias por ser parte de la familia GymZink! Aquí están los detalles de tu plan.
+                </p>
+            </div>
+
+            <hr class="blanco-hr" style="background-color: #cccccc;">
+
+            <div style="max-width: 500px; margin: 0 auto;">
+                
+                <div class="fila-ajuste">
+                    <div class="grupo-dato">
+                        <span class="label-gym" style="margin-bottom: 0;">Plan contratado:</span>
+                        <span class="texto-predeterminado" style="font-weight: bold; font-size: 22px;">Mensual Básica</span>
+                    </div>
+                    <span class="texto-predeterminado" style="font-weight: bold; color: #4CAF50; font-size: 22px;">$450.00</span>
+                </div>
+
+                <div class="fila-ajuste">
+                    <div class="grupo-dato">
+                        <span class="label-gym" style="margin-bottom: 0;">Fecha de contratación:</span>
+                        <span class="texto-predeterminado">24 de Junio de 2026</span>
+                    </div>
+                </div>
+
+                <div class="fila-ajuste">
+                    <div class="grupo-dato">
+                        <span class="label-gym" style="margin-bottom: 0;">Próximo corte (Vencimiento):</span>
+                        <span class="texto-predeterminado">24 de Julio de 2026</span>
+                    </div>
+                </div>
+
+                <div class="fila-ajuste">
+                    <div class="grupo-dato">
+                        <span class="label-gym" style="margin-bottom: 0;">Recuperaciones de racha restantes este mes:</span>
+                        <span class="texto-predeterminado" style="font-size: 20px;">🍌 3 disponibles</span>
+                    </div>
+                </div>
+
+                <br><br>
+                
+                <div class="centrar-texto">
+                    <button class="btn-gym" style="background-color: #f14040; color: white; border: 2px solid #d32f2f; width: auto; padding: 12px 30px;">
+                        Finalizar membresía
+                    </button>
+                    <p style="font-size: 14px; color: #888888; margin-top: 10px;">
+                        Al finalizar, conservarás tus beneficios hasta tu fecha de vencimiento.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+</body>
+</html>

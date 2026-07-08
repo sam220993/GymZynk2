@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+<body class="fondo-negro">
+
+    <header class="encabezado-negro header-flotante">
+        <div class="fila-logo">
+            <h1 class="titulo-gym titulo-acomodado">
+                <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span>
+            </h1>
+            <img src="../img/MonitoF.png" class="imagen-encabezado" alt="Perfil Administrador">
+        </div>
+        <br>
+        <hr>
+        <br>
+        <nav class="barra-navegacion">
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'indexAdmin.html')">Inicio</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'inventario.html')" style="color: #FFD700;">Inventario</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Usuarios.html')">Usuarios</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'venta.html')">Ventanilla</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'transaciones.html')">Transaciónes</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Ayuda.html')">Ayuda</a>
+            <a class="enlace-nav-rojo" onclick="redirigirPagina(event, '../Extras/login.html')">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <br>
+
+    <div style="max-width: 90%; margin: 0 auto;">
+        <strong class="texto-subtitulo-amarillo" style="font-size: 32px;">Gestión de Inventario</strong>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+            
+            <div style="display: flex; gap: 10px; width: 100%; max-width: 500px;">
+                <input type="text" class="input-gym" placeholder="Buscar por ID o nombre del producto..." style="margin-bottom: 0;">
+                <button class="btn-gym btn-amarillo" style="width: auto; margin-bottom: 0;">Buscar</button>
+            </div>
+
+            <button class="btn-gym btn-negro" onclick="abrirModalProducto()" style="width: auto; margin-bottom: 0;">+ Añadir Producto</button>
+        </div>
+    </div>
+
+    <div class="tabla-encabezado" style="max-width: 90%; margin: 0 auto;">
+        <table class="tabla-gym">
+            <thead>
+                <tr>
+                    <th>ID Inventario</th>
+                    <th>Descripción del Producto</th>
+                    <th>Costo</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Bebida energética individual</td>
+                    <td>$35.00</td>
+                    <td style="color: #4CAF50; font-weight: bold;">45</td>
+                    <td>
+                        <button class="btn-editar" style="margin-right: 5px;">Editar</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Bote suplemento de proteína</td>
+                    <td>$750.00</td>
+                    <td style="color: #4CAF50; font-weight: bold;">12</td>
+                    <td>
+                        <button class="btn-editar" style="margin-right: 5px;">Editar</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Camiseta GymZink Oficial</td>
+                    <td>$250.00</td>
+                    <td style="color: #f14040; font-weight: bold;">2</td> <td>
+                        <button class="btn-editar" style="margin-right: 5px;">Editar</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Barra nutritiva sabor chocolate</td>
+                    <td>$45.00</td>
+                    <td style="color: #4CAF50; font-weight: bold;">30</td>
+                    <td>
+                        <button class="btn-editar" style="margin-right: 5px;">Editar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="modalNuevoProducto" class="modal-overlay">
+        <div class="modal-contenido" style="max-width: 500px;">
+            <h2 class="texto-subtitulo-amarillo centrar-texto" style="color: black;">Nuevo Producto</h2>
+            <hr class="blanco-hr" style="background-color: #ccc;">
+
+            <form>
+                <label class="label-gym">Descripción del producto:</label>
+                <input type="text" class="input-gym" placeholder="Ej. Magnesio en polvo para agarre">
+
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label class="label-gym">Costo ($):</label>
+                        <input type="number" class="input-gym" placeholder="0.00">
+                    </div>
+                    <div style="flex: 1;">
+                        <label class="label-gym">Stock Inicial:</label>
+                        <input type="number" class="input-gym" placeholder="0">
+                    </div>
+                </div>
+
+                <label class="label-gym">ID Socio (Proveedor):</label>
+                <select class="input-gym">
+                    <option value="1">Socio Interno (GymZink)</option>
+                    <option value="2">Proveedor Externo A</option>
+                </select>
+
+                <div style="display: flex; gap: 15px; margin-top: 20px; justify-content: center;">
+                    <button type="button" class="btn-gym btn-borde-amarillo" onclick="cerrarModalProducto()">Cancelar</button>
+                    <button type="button" class="btn-gym btn-negro" onclick="cerrarModalProducto()">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+</body>
+</html>

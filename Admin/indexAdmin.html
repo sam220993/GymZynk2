@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index-Admin</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+<body>
+     <header class="encabezado-negro header-flotante">
+        <div class="fila-logo">
+        
+        <h1 class="titulo-gym titulo-acomodado">
+            <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span>
+        </h1>
+        
+        <img src="../img/MonitaF.png" class="imagen-encabezado" alt="Imagen derecha">
+        
+    </div>
+        <br>
+        <hr>
+      <br>
+        <nav class="barra-navegacion">
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'indexAdmin.html')" style="color: #FFD700;">Inicio</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'inventario.html')">Inventario</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Usuarios.html')">Usuarios</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'venta.html')">Ventanilla</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'transaciones.html')">Transaciónes</a>
+            <a class="enlace-nav" onclick="redirigirPagina(event, 'Ayuda.html')">Ayuda</a>
+            <a class="enlace-nav-rojo" onclick="redirigirPagina(event, '../Extras/login.html')">Cerrar sesión</a>
+        </nav>
+    </header>
+    <br>
+<div class="centrar-texto">
+<strong class="texto-subtitulo-amarillo">¡Bienvenido a GymZink!</strong>
+<br>
+</div>
+<div class="contenedor-tarjetas">
+    <div class="tarjeta-degradado-azul alinear-izquierda">
+        <strong class="texto-subtitulo-blanco centrar-texto">Ganancias del día</strong>
+        <hr class="blanco-hr">
+        <h2>Productos Vendidos: 5</h2>
+        <h2>Total de ventas: $400.00</h2>
+        <br>
+    </div> 
+<div class="tabla-encabezado">
+        <strong class="texto-subtitulo">Usuarios Administradores</strong>
+        <table class="tabla-gym">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Numero de teléfono</th>
+                    <th>Activo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2</td>
+                    <td>Leo</td>
+                    <td>@gmail.com</td>
+                    <td>121223</td>
+                    <td style="background-color: #62e716; color: black;"><strong>En línea</strong></td> <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </div>
+    <script src="../js/scripts.js"></script>
+</body>
+</html>

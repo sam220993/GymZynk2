@@ -1,0 +1,13 @@
+@if (router.url === '/login' || router.url === '/Registrarse' || router.url === '/Contrasena') {
+    <app-navbar-extras></app-navbar-extras>
+} 
+@else {
+    @if (esAdmin) {
+        <app-navbar-admin></app-navbar-admin>
+    } 
+    @else {
+        <app-navbar></app-navbar>
+    }
+}
+
+<router-outlet></router-outlet>

@@ -1,0 +1,41 @@
+<br><br>
+<div class="tarjeta-gym centrar-tarjeta">
+    <div class="card-header bg-white">
+        <div class="centrar-texto">
+            <span class="texto-subtitulo">Registra tu cuenta</span>
+        </div>
+    </div>
+    <br>
+    
+    <label for="name" class="label-gym">Ingresa tu nombre (Nombres):</label>
+    <input id="name" class="input-gym" placeholder="Ej: Leonardo" [(ngModel)]="nombre">
+    <br>
+    
+    <label for="surname" class="label-gym">Ingresa tu apellido (Apellidos):</label>
+    <input id="surname" class="input-gym" placeholder="Ej: García" [(ngModel)]="apellido">
+    <br>
+
+    <label for="email" class="label-gym">Ingresa un correo:</label>
+    <input id="email" class="input-gym" type="email" placeholder="ejemplo@gmail.com" [(ngModel)]="correo">
+    <br>
+
+    <label for="phone" class="label-gym">Ingresa tu número de teléfono:</label>
+    <input id="phone" class="input-gym" placeholder="Ej: 565655..." [(ngModel)]="telefono">
+    <br>
+
+    <label for="password" class="label-gym">Ingresa tu contraseña:</label>
+   <input id="password" class="input-gym" type="password" placeholder="Tu contraseña" [(ngModel)]="contrasena">
+    
+    <div class="centrar-texto">
+        <input type="checkbox" id="ofertas">
+        <label for="ofertas">Acepto recibir ofertas y novedades.</label>
+        <br>
+        
+        <input type="checkbox" id="terminos">
+        <label for="terminos">
+            Acepto los <a style="cursor: pointer; color: blue;">términos y condiciones</a>.
+        </label>
+    </div>
+    <br>
+    <button class="btn-gym btn-negro" (click)="crearCuenta()">Crear cuenta</button>
+</div>

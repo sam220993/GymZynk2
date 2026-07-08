@@ -1,0 +1,98 @@
+CREATE TABLE PROVEEDOR ( 
+    id_proveedor SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20) UNIQUE,
+    correo VARCHAR(30) UNIQUE,
+    producto VARCHAR(100)
+);
+
+CREATE TABLE RECEPCIONISTA (
+    id_recep SERIAL PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    ap_p VARCHAR(50) NOT NULL,
+    ap_ma VARCHAR(50),
+    telefono VARCHAR(20) UNIQUE,
+    correo VARCHAR(100) UNIQUE NOT NULL, 
+    contrasena VARCHAR(255) NOT NULL,
+    fecha_contratacion DATE
+);
+
+CREATE TABLE INVENTARIO(
+    id_inventario SERIAL PRIMARY KEY,
+    categoria VARCHAR(50),
+    nombre_producto VARCHAR(100) NOT NULL,
+    cantidad DECIMAL(10, 2),
+    costo DECIMAL(10, 2),
+    id_recep INT NOT NULL,
+    id_proveedor INT NOT NULL, 
+    FOREIGN KEY (id_recep) REFERENCES RECEPCIONISTA(id_recep) ON UPDATE CASCADE,
+    FOREIGN KEY (id_proveedor) REFERENCES PROVEEDOR(id_proveedor) ON UPDATE CASCADE
+);
+
+CREATE TABLE SOCIO (
+    id_socio SERIAL PRIMARY KEY,
+    estatus VARCHAR(20) DEFAULT 'ACTIVO',
+    fecha_inscripcion DATE,
+    nombre VARCHAR(30) NOT NULL,
+    ap_p VARCHAR(30) NOT NULL,
+    ap_m VARCHAR(30),
+    telefono VARCHAR(12),
+    correo VARCHAR(50) UNIQUE NOT NULL,
+    contrasena VARCHAR(8) NOT NULL,
+    id_recep INT NOT NULL,
+    FOREIGN KEY (id_recep) REFERENCES RECEPCIONISTA(id_recep) ON UPDATE CASCADE 
+);
+
+CREATE TABLE REGISTRO_ACC (
+    id_registro SERIAL PRIMARY KEY,
+    fecha DATE NOT NULL,
+    hora_entrada TIME NOT NULL,
+    seguimiento_racha INT DEFAULT 0,
+    id_socio INT,
+    FOREIGN KEY(id_socio) REFERENCES SOCIO(id_socio) ON UPDATE CASCADE
+);
+
+CREATE TABLE GENERA (
+    id_genera SERIAL PRIMARY KEY,
+    id_registro INT,
+    id_socio INT,
+    FOREIGN KEY(id_registro) REFERENCES REGISTRO_ACC(id_registro) ON UPDATE CASCADE,
+    FOREIGN KEY(id_socio) REFERENCES SOCIO(id_socio) ON UPDATE CASCADE
+);
+ 
+CREATE TABLE PAGO (
+    id_pago SERIAL PRIMARY KEY,
+    monto_pago DECIMAL(10, 2) NOT NULL, 
+    fecha_vencimiento DATE,
+    id_socio INT NOT NULL,
+    FOREIGN KEY(id_socio) REFERENCES SOCIO(id_socio) ON UPDATE CASCADE
+);
+ 
+CREATE TABLE MEMBRESIA (
+    id_membresia SERIAL PRIMARY KEY,
+    tipo VARCHAR(50) NOT NULL,
+    costo DECIMAL(10, 2) NOT NULL,
+    fecha_registro DATE, 
+    fecha_vencimiento DATE, 
+    descripcion TEXT,
+    id_socio INT,
+    FOREIGN KEY (id_socio) REFERENCES SOCIO (id_socio) ON UPDATE CASCADE
+);
+ 
+CREATE TABLE PRODUCTO (
+    id_producto SERIAL PRIMARY KEY,
+    id_socio INT,
+    costo DECIMAL(10, 2) NOT NULL,
+    descripcion TEXT,
+    id_inventario INT,
+    FOREIGN KEY (id_socio) REFERENCES SOCIO (id_socio) ON UPDATE CASCADE,
+    FOREIGN KEY(id_inventario) REFERENCES INVENTARIO (id_inventario) ON UPDATE CASCADE
+);
+ 
+CREATE TABLE COMPRA (
+    id_compra SERIAL PRIMARY KEY,
+    id_socio INT,
+    id_producto INT,
+    FOREIGN KEY (id_socio) REFERENCES SOCIO(id_socio) ON UPDATE CASCADE,
+    FOREIGN KEY (id_producto) REFERENCES PRODUCTO(id_producto) ON UPDATE CASCADE 
+);

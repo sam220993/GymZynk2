@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse-GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+
+<body class="fondo-negro">
+    <header class="encabezado-negro">
+        <div class="centrar-texto">
+        <h1 class="titulo-gym"><span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span></h1>
+    </div>
+    </header>
+    <BR>
+        <br>
+    <div class="tarjeta-gym centrar-tarjeta">
+        <div class="card-header bg-white">
+
+            <div class="centrar-texto">
+                <span class="texto-subtitulo">Registra tu cuenta</span>
+            </div>
+        </div>
+
+        <br>
+        <label for="name" class="label-gym">Ingresa tu nombre(Nombres):</label>
+        <input for="name" class="input-gym" placeholder="Ej: Nombre">
+
+        <br>
+        <label for="surname" class="label-gym">Ingresa tu apellido(Apellidos):</label>
+        <input for="surname" class="input-gym" placeholder="Ej: Apellido">
+
+
+        <label for="email" class="label-gym">Ingresa un correo:</label>
+        <input for="email" class="input-gym" placeholder="Ejemplo@gmail.com">
+
+        <br>
+
+        <label for="email" class="label-gym">Ingresa tu número de teléfono:</label>
+        <input for="email" class="input-gym" placeholder="Ej: 565655...">
+
+        <br>
+
+        <label for="password" class="label-gym">Ingresa tu contraseña:</label>
+        <input for="password" class="input-gym" placeholder="Ej: contraseña">
+        <div class="centrar-texto">
+            <input type="checkbox" >Acepta que quiero recibir ofertas y novdedades.</a>
+            <br>
+            <input type="checkbox"/><a onclick="redirigirPagina(event,'terminos.html')">Acepta los términos y
+                condiciones.</a>
+        </div>
+
+        <br>
+
+
+        <button class="btn-gym btn-negro" onclick="redirigirPagina(event, 'login.html')">Crear cuenta</button>
+    </div>
+
+
+    <script src="js/scripts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustes - GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+
+<body class="fondo-negro">
+    <header class="encabezado-negro header-flotante">
+
+        <div class="fila-logo">
+
+            <h1 class="titulo-gym titulo-acomodado">
+                <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span>
+            </h1>
+
+            <img src="../img/MonitoF.png" class="imagen-encabezado" alt="Imagen derecha">
+
+        </div>
+        <br>
+        <hr>
+        <br>
+        <nav class="barra-navegacion">
+            <a href="index.html" class="enlace-nav">Inicio</a>
+            <a href="horarios.html" class="enlace-nav">Horarios</a>
+            <a href="rutinas.html" class="enlace-nav">Rutinas recomendadas</a>
+            <a href="membresiauser.html" class="enlace-nav">Membresía</a>
+            <a href="Ajustes.html" class="enlace-nav" style="color: #FFD700;">Ajustes</a>
+            <a href="ayuda.html" class="enlace-nav">Ayuda</a>
+            <a href="../Extras/login.html" class="enlace-nav-rojo">Cerrar sesión</a>
+        </nav>
+    </header>
+    <br>
+    <div class="contenedor-tarjetas">
+        <div class="tarjeta-gym tarjeta-menu">
+            <div class="centrar-texto">
+            <h2 onclick="redirigirPagina(event, 'Ajustes.html')">Perfil</h2>
+            <br>
+            <h2 onclick="redirigirPagina(event, 'membresiauser.html')">Membresía</h2>
+            <br>
+            <h2 onclick="redirigirPagina(event, 'ayuda.html')">Ayuda</h2>
+            <br>
+            <h2 class="texto-rojo">Cerrar sesión</h2>
+            </div>
+        </div>
+
+
+        <div class="tarjeta-gym tarjeta-expandida">
+
+            <span class="texto-subtitulo-amarillo centrar-texto">Perfil</span>
+            <hr class="amarillo-hr">
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Nombres:</span>
+                    <span class="texto-predeterminado">Leonardo Daniel</span>
+                </div>
+                <button class="btn-editar">Editar</button>
+            </div>
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Apliidos:</span>
+                    <span class="texto-predeterminado">Garcia Villaseca</span>
+                </div>
+                <button class="btn-editar">Editar</button>
+            </div>
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Correo electrónico:</span>
+                    <span class="texto-predeterminado">leo@gmail.com</span>
+                </div>
+                <button class="btn-editar">Cambiar</button>
+            </div>
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Número de teléfono:</span>
+                    <span class="texto-predeterminado">121223</span>
+                </div>
+                <button class="btn-editar">Cambiar</button>
+            </div>
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Actualizar contraseña:</span>
+                    <span class="texto-predeterminado">*******</span>
+                    <span class="label-gym" style="margin-bottom: 0;">Ingresa tu contraseña:</span>
+                    <input for="password" class="input-gym" placeholder="Ej: contraseña">
+                </div>
+
+                <button class="btn-editar">Cambiar</button>
+            </div>
+
+            <br>
+            <div class="centrar-texto">
+            <btn class="btn-gym btn-negro">Guardar Cambios</btn>
+            </div>
+        </div>
+    </div>
+    <script src="../js/scripts.js"></script>
+</body>
+
+</html>

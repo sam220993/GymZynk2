@@ -1,0 +1,357 @@
+/* =========================================
+   1. REGLAS GLOBALES Y UTILIDADES
+========================================= */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.centrar-texto {
+    text-align: center;
+}
+
+.blanco-hr {
+    border: none;
+    height: 5px;
+    background-color: #f5f5f5;
+    border-radius: 2px;
+    margin: 20px 0;
+}
+
+/* =========================================
+   2. FONDOS Y ENCABEZADOS
+========================================= */
+.fondo-negro {
+    background-color: #111111;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.encabezado-negro {
+    background-color: #000000;
+    padding: 20px 0;
+    text-align: left;
+}
+
+.header-flotante {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* =========================================
+   3. BARRA DE NAVEGACIÓN
+========================================= */
+.barra-navegacion {
+    background-color: #000000;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.enlace-nav {
+    color: #ffffff;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: color 0.3s;
+}
+
+.enlace-nav:hover {
+    color: #FFD700;
+}
+
+.enlace-nav-rojo {
+    color: #f14040;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: color 0.3s;
+}
+
+/* =========================================
+   4. TÍTULOS Y TEXTOS
+========================================= */
+.titulo-gym {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.titulo-seccion {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    margin: 15px 0;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-align: center;
+    font-weight: normal;
+}
+
+.titulo-acomodado {
+    margin-left: 35px;
+}
+
+.texto-blanco { color: #ffffff; }
+.texto-amarillo { color: #FFD700; }
+
+.texto-subtitulo {
+    font-size: 25px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: bold;
+    color: #000000;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.texto-subtitulo-amarillo {
+    font-size: 25px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: bold;
+    color: #FFD700;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.texto-subtitulo-blanco {
+    font-size: 25px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: bold;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 15px;
+}
+/* =========================================
+   ALINEACIÓN DE ENCABEZADO (Izquierda - Derecha)
+========================================= */
+.fila-logo {
+    display: flex;
+    justify-content: space-between; /* Empuja el logo a la izquierda y la imagen a la derecha */
+    align-items: center; /* Asegura que ambos queden a la misma altura vertical */
+    padding-right: 35px; /* Margen para que la imagen no quede totalmente pegada al borde derecho */
+}
+
+/* Tamaño de la imagen para que coincida con el logo */
+.imagen-encabezado {
+    height: 65px; /* Esta altura equivale aproximadamente a tu logo de 3rem */
+    width: auto; /* Evita que la imagen se estire o se deforme */
+    /* border-radius: 50%; <-- Descomenta esta línea si es una foto de perfil y la quieres redonda */
+}
+
+/* =========================================
+   5. CONTENEDOR DE TARJETAS (Para ponerlas en fila)
+========================================= */
+/* ESTA ES LA CLAVE MÁGICA PARA ALINEAR DE IZQUIERDA A DERECHA */
+.contenedor-tarjetas {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* Centra el grupo de tarjetas en la pantalla */
+    align-items: stretch; /* Hace que todas las tarjetas tengan la misma altura */
+    gap: 20px; /* Espacio entre cada tarjeta */
+    flex-wrap: wrap; /* Si la pantalla es pequeña (celular), las pasa para abajo automáticamente */
+    padding: 20px;
+}
+
+/* =========================================
+   6. ESTILOS INDIVIDUALES DE TARJETAS
+========================================= */
+/* Tarjeta Blanca Normal */
+.tarjeta-gym {
+    background-color: #ffffff;
+    border: 2px solid #cccccc;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 350px; /* Un poco más pequeña para que quepan varias en fila */
+    padding: 20px;
+    color: #000000;
+    box-sizing: border-box;
+}
+
+/* Tarjeta Amarilla (Degradado) */
+.tarjeta-degradado-r {
+    background: linear-gradient(to bottom, #ff0000, #FFFDE7);
+    border: 2px solid #e61b00;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+    color: #000000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+.tarjeta-degradado-azul {
+    background: linear-gradient(to bottom, #00e1ff, #FFFDE7);
+    border: 2px solid #00a5e6;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+    color: #000000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+.tarjeta-degradado-naranja {
+    background: linear-gradient(to bottom, #ffa600, #FFFDE7);
+    border: 2px solid #f5a209;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+    color: #000000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+/* TARJETA DEGRADADO ROJO */
+.tarjeta-degradado {
+    background: linear-gradient(to bottom, #FFD700, #FFFDE7);
+    border: 2px solid #E6C200;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+    color: #000000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+/* Tarjeta Verde (Degradado) */
+.tarjeta-degradado-v {
+    background: linear-gradient(to bottom, #00ff00, #FFFDE7);
+    border: 2px solid #62e716;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+    color: #000000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+.alinear-izquierda {
+    margin-left: 35px;
+    margin-right: auto; /* Esto empuja el elemento hacia la izquierda ocupando el espacio sobrante a la derecha */
+    display: block;
+}
+
+.centrar-tarjeta {
+    margin-left: auto;
+    margin-right: auto;
+    display: block; /* Asegura que la tarjeta respete los márgenes automáticos a ambos lados */
+}
+
+/* =========================================
+   7. FORMULARIOS (Inputs y Labels)
+========================================= */
+.label-gym {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333333;
+}
+
+.label-gymb {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.input-gym {
+    background-color: #ffffff;
+    border: 2px solid #FFD700;
+    border-radius: 5px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.input-gym:focus {
+    outline: none;
+    box-shadow: 0 0 8px #FFD700;
+}
+
+/* =========================================
+   8. BOTONES
+========================================= */
+.btn-gym {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: system-ui, -apple-system, sans-serif;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-negro {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #000000;
+}
+
+.btn-negro:hover {
+    background-color: #333333;
+}
+
+.btn-amarillo {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #FFD700;
+}
+
+.btn-amarillo:hover {
+    background-color: #fffacd;
+}
+
+/* =========================================
+   9. TABLAS
+========================================= */
+.tabla-encabezado {
+    background-color: #ffffff;
+    border: 2px solid #cccccc;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 20px;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+.tabla-gym {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #000000;
+}
+
+.tabla-gym th, .tabla-gym td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #cccccc;
+}
+
+.tabla-gym th {
+    background-color: #000000;
+    color: #ffffff;
+    font-weight: bold;
+    border-bottom: 3px solid #FFD700;
+    border: 1px solid #000000;
+}
+
+.tabla-gym thead th {
+    border-bottom: 3px solid #FFD700;
+}
+
+.tabla-gym tbody tr:hover {
+    background-color: #f5f5f5;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login-GymZink</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+
+<body class="fondo-negro">
+    <header class="encabezado-negro">
+        <div class="centrar-texto">
+        <h1 class="titulo-gym"><span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span></h1>
+    </div>
+    </header>
+    <BR>
+    <BR>
+    <div class="tarjeta-gym centrar-tarjeta">
+        <div class="card-header text-center">
+
+            <div class="centrar-texto">
+    <span class="texto-subtitulo">Inicio de sesión</span>
+    </div>
+
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+              <br>  
+             <label for="email" class="label-gym">Ingresa tu correo:</label>
+             <input id="email" class="input-gym" placeholder="Ejemplo@gmail.com">
+            </div>
+            <br>
+            <div class="mb-3">
+                <label for="password" class="label-gym">Ingresa tu contraseña:</label>
+                <input id="password" class="input-gym" placeholder="contraseña">
+                <div class="form-text" onclick="redirigirPagina(event, 'registrarse.html')" style="cursor: pointer; color: blue;">
+                  <div class="centrar-texto">
+                    ¿Aún no tienes una cuenta? Regístrate aquí.
+                    </div>
+                </div>
+                <div class="form-text" onclick="redirigirPagina(event, 'registrarse.html')" style="cursor: pointer; color: blue;">
+                  <div class="centrar-texto">
+                    ¿Olvidaste tu contraseña? Da click aquí.
+                    </div>
+                </div>
+                <br>
+            </div>
+            
+            <div class="mb-3">
+                <button class="btn-gym btn-negro" onclick="redirigirPagina(event, '../Usuario/membresia.html')">Iniciar sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+</body>
+
+</html>
