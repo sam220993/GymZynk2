@@ -1,1 +1,111 @@
-<p>membresiauser works!</p>
+<br>
+<div class="contenedor-tarjetas" style="align-items: flex-start;">
+    
+    <!-- Menú Lateral -->
+    <div class="tarjeta-gym tarjeta-menu">
+        <div class="centrar-texto">
+            
+            <h2 routerLink="/usuario/membresiauser">Membresía</h2>
+            <br>
+            <h2 routerLink="/usuario/ayuda">Ayuda</h2>
+            <br>
+            <h2 routerLink="/usuario/ajustes">Ajustes</h2>
+            <br>
+            <h2 class="texto-rojo" (click)="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</h2>
+        </div>
+    </div>
+
+    <!-- Panel Central: Detalles de la Membresía -->
+    <div class="tarjeta-gym tarjeta-expandida">
+        
+        <div class="centrar-texto">
+            <strong class="texto-subtitulo-amarillo" style="color: #000000; font-size: 32px;">Mi Membresía Actual</strong>
+            
+            <img src="../img/MonitoF.png" alt="Mascota GymZink" style="width: 180px; height: auto; margin: 20px auto; display: block;">
+            
+            <p style="font-size: 18px; color: #333333; margin-bottom: 30px;">
+                ¡Gracias por ser parte de la familia GymZink! Aquí están los detalles de tu plan.
+            </p>
+        </div>
+
+        <hr class="blanco-hr" style="background-color: #cccccc;">
+
+        <div style="max-width: 500px; margin: 0 auto;">
+            
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Plan contratado:</span>
+                    <!-- Variable Dinámica: Nombre de la membresía -->
+                    <span class="texto-predeterminado" style="font-weight: bold; font-size: 22px;">{{ datosUsuario.nombre_membresia }}</span>
+                </div>
+                <!-- Variable Dinámica: Precio -->
+                <span class="texto-predeterminado" style="font-weight: bold; color: #4CAF50; font-size: 22px;">${{ datosUsuario.precio }}</span>
+            </div>
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Fecha de contratación:</span>
+                    <!-- Variable Dinámica: Fecha inicio con formato -->
+                    <span class="texto-predeterminado">{{ datosUsuario.fecha_inicio_membresia | date:'longDate' }}</span>
+                </div>
+            </div>
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Próximo corte (Vencimiento):</span>
+                    <!-- Variable Dinámica: Fecha fin con formato -->
+                    <span class="texto-predeterminado">{{ datosUsuario.fecha_vencimiento | date:'longDate' }}</span>
+                </div>
+            </div>
+
+            <div class="fila-ajuste">
+                <div class="grupo-dato">
+                    <span class="label-gym" style="margin-bottom: 0;">Estado de la suscripción:</span>
+                    <!-- Verificamos si está activa o cancelada -->
+                    @if(datosUsuario.renovacion_automatica) {
+                        <span class="texto-predeterminado" style="color: green; font-weight: bold;">Activa (Se renovará automáticamente)</span>
+                    } @else {
+                        <span class="texto-predeterminado" style="color: red; font-weight: bold;">Cancelada (Termina al finalizar el ciclo)</span>
+                    }
+                </div>
+            </div>
+
+            <br><br>
+            
+            <!-- Botón de Cancelación (Solo se muestra si la membresía sigue activa) -->
+            @if(datosUsuario.renovacion_automatica) {
+                <div class="centrar-texto">
+                    <!-- Conectamos este botón a abrirModal() -->
+                    <button class="btn-gym" (click)="abrirModal()" style="background-color: #f14040; color: white; border: 2px solid #d32f2f; width: auto; padding: 12px 30px; cursor: pointer;">
+                        Finalizar membresía
+                    </button>
+                    <p style="font-size: 14px; color: #888888; margin-top: 10px;">
+                        Al finalizar, conservarás tus beneficios hasta tu fecha de vencimiento.
+                    </p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     VENTANA EMERGENTE (MODAL) DE CANCELACIÓN
+     ========================================== -->
+@if (mostrarModalCancelacion) {
+  <div class="modal-fondo">
+    <div class="modal-tarjeta">
+      <div class="modal-imagen-contenedor">
+        <img src="../img/MonitoF.png" alt="Aviso" class="imagen-alerta">
+      </div>
+      <h3 class="modal-titulo">¿Seguro que quieres cancelar?</h3>
+      <p class="modal-texto">
+        Si cancelas ahora, ya no se te cobrará el próximo mes. 
+        Podrás seguir usando GymZink y accediendo al gimnasio hasta que termine tu periodo actual.
+      </p>
+      <div class="modal-botones">
+        <button class="btn-mantener" (click)="cerrarModal()">No, mantener membresía</button>
+        <button class="btn-confirmar-cancelar" (click)="confirmarCancelacion()">Sí, cancelar</button>
+      </div>
+    </div>
+  </div>
+}

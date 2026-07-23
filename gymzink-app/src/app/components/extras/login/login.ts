@@ -18,8 +18,25 @@ export class Login {
 
   // 3. Función que se ejecuta al darle clic al botón
   iniciarSesion() {
+    // 1. Verificar que no estén vacíos
     if (!this.correo || !this.contrasena) {
       alert('Por favor, llena todos los campos.');
+      return;
+    }
+
+    // 2. Filtro del Profesor: El correo DEBE tener un '@' y terminar en '.com'
+    // Además, solo permite letras, números y puntos antes del @
+    const regexCorreo = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.com$/;
+    if (!regexCorreo.test(this.correo)) {
+      alert('Error: El correo debe ser válido, contener "@" y terminar en ".com".');
+      return;
+    }
+
+    // 3. Filtro de Seguridad: Prohibir caracteres especiales peligrosos que rompen páginas
+    // (Bloquea: < > ' " ; )
+    const regexPeligrosos = /[<>'";]/;
+    if (regexPeligrosos.test(this.correo) || regexPeligrosos.test(this.contrasena)) {
+      alert('Error: No se permiten caracteres especiales por motivos de seguridad.');
       return;
     }
 
@@ -28,7 +45,7 @@ export class Login {
       contrasena: this.contrasena
     };
 
-    // 4. Enviamos los datos a tu servidor de Node.js
+    // Petición al servidor (Se queda exactamente igual)
     this.http.post<any>('http://localhost:3000/api/login', datosLogin).subscribe({
       next: (respuesta) => {
         if (respuesta.exito) {

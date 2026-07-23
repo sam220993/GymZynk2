@@ -1,1 +1,126 @@
-<p>ajustes works!</p>
+<br>
+<div class="contenedor-tarjetas" style="align-items: flex-start;">
+    
+    <!-- Menú Lateral -->
+    <div class="tarjeta-gym tarjeta-menu">
+        <div class="centrar-texto">
+            <h2 routerLink="/usuario/membresiauser" style="cursor: pointer;">Membresía</h2>
+            <br>
+            <h2 routerLink="/usuario/ayuda" style="cursor: pointer;">Ayuda</h2>
+            <br>
+            <h2 routerLink="/usuario/ajustes" style="cursor: pointer; color: #ffcc00;">Ajustes</h2>
+            <br>
+            <h2 class="texto-rojo" (click)="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</h2>
+        </div>
+    </div>
+
+    <!-- Panel de Ajustes -->
+    <div class="tarjeta-gym tarjeta-expandida" style="padding: 20px;">
+        <span class="texto-subtitulo-amarillo centrar-texto" style="display: block; font-size: 24px; font-weight: bold; margin-bottom: 5px;">Ajustes de Cuenta</span>
+        <hr class="amarillo-hr" style="border: 1px solid #ffcc00; margin-bottom: 15px;">
+
+        <!-- Nombres -->
+        <div class="fila-ajuste" style="margin-bottom: 12px;">
+            <div class="grupo-dato" style="width: 100%;">
+                <span class="label-gym" style="margin-bottom: 3px; display: block; font-size: 14px;">Nombres:</span>
+                <input type="text" [(ngModel)]="datosUsuario.nombre" maxlength="35" class="input-gym" style="width: 100%; padding: 6px;">
+            </div>
+        </div>
+
+        <!-- Apellidos -->
+        <div class="fila-ajuste" style="margin-bottom: 12px;">
+            <div class="grupo-dato" style="width: 100%;">
+                <span class="label-gym" style="margin-bottom: 3px; display: block; font-size: 14px;">Apellidos:</span>
+                <input type="text" [(ngModel)]="datosUsuario.ap_p" maxlength="35" class="input-gym" style="width: 100%; padding: 6px;">
+            </div>
+        </div>
+
+        <!-- Correo electrónico -->
+        <div class="fila-ajuste" style="margin-bottom: 12px;">
+            <div class="grupo-dato" style="width: 100%;">
+                <span class="label-gym" style="margin-bottom: 3px; display: block; font-size: 14px;">Correo electrónico (No modificable):</span>
+                <input type="text" [value]="datosUsuario.correo" disabled class="input-gym" style="width: 100%; padding: 6px; background-color: #f5f5f5; color: #777;">
+            </div>
+        </div>
+
+        <!-- Número de teléfono -->
+        <div class="fila-ajuste" style="margin-bottom: 15px;">
+            <div class="grupo-dato" style="width: 100%;">
+                <span class="label-gym" style="margin-bottom: 3px; display: block; font-size: 14px;">Número de teléfono:</span>
+                <input type="text" [(ngModel)]="datosUsuario.telefono" maxlength="35" class="input-gym" style="width: 100%; padding: 6px;">
+            </div>
+        </div>
+
+        <hr style="margin: 10px 0; border-color: #eee;">
+
+        <!-- Actualizar Contraseña -->
+        <div class="fila-ajuste" style="margin-bottom: 15px;">
+            <div class="grupo-dato" style="width: 100%;">
+                <span class="label-gym" style="margin-bottom: 3px; display: block; font-size: 14px;">Actualizar contraseña:</span>
+                <span class="texto-predeterminado" style="font-size: 13px; color: #555; display: block; margin-bottom: 5px;">*******</span>
+                
+                <span class="label-gym" style="margin-bottom: 3px; display: block; font-size: 14px;">Ingresa tu contraseña actual:</span>
+                
+                <div style="display: flex; gap: 10px; align-items: center; margin-top: 5px;">
+                    <input [type]="tipoInputActual" [(ngModel)]="contraActualInput" maxlength="15" (keypress)="validarCaracteresSeguros($event)" class="input-gym input-password-limpio" placeholder="Contraseña actual" style="flex: 1; padding: 6px; margin: 0;">
+                    
+                    <button class="btn-editar" (click)="toggleVerPassword()" style="cursor: pointer; padding: 8px 12px; height: 38px; display: flex; align-items: center; justify-content: center;" type="button">
+                        {{ textoBtnVer }}
+                    </button>
+
+                    <button class="btn-editar" (click)="verificarYAbirModal()" style="cursor: pointer; padding: 8px 15px; height: 38px; display: flex; align-items: center; justify-content: center;" type="button">Verificar</button>
+                </div>
+                
+                <!-- Texto en rojo directo si falla la verificación actual -->
+                @if (errorVerificacion) {
+                    <p class="texto-rojo" style="font-size: 13px; margin-top: 5px;">{{ errorVerificacion }}</p>
+                }
+            </div>
+        </div>
+
+        <!-- BOTÓN GUARDAR CAMBIOS -->
+        <div class="centrar-texto" style="margin-top: 15px;">
+            <button class="btn-gym btn-negro" (click)="guardarCambiosGenerales()" style="cursor: pointer; padding: 10px 30px; font-weight: bold; font-size: 14px;" type="button">
+                Guardar Cambios
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     MODAL 1: NUEVA CONTRASEÑA (Único modal necesario)
+     ========================================== -->
+@if (mostrarModalNuevaContra) {
+    <div class="modal-fondo">
+        <div class="modal-tarjeta" style="text-align: center; padding: 30px;">
+            <span style="font-size: 20px; font-weight: bold;">Gym</span><span class="texto-amarillo" style="font-size: 20px; font-weight: bold;">Zink</span>
+            <h3 class="texto-subtitulo centrar-texto" style="margin-top: 10px; font-size: 22px;">Actualizar contraseña</h3>
+            <p class="centrar-texto" style="font-size: 14px; color: #666; margin-bottom: 20px;">
+                Entre 8 y 15 caracteres. Sin corchetes ni símbolos de código ({{ '{' }} {{ '}' }}).
+            </p>
+            
+            <!-- Nueva contraseña -->
+            <div style="text-align: left; margin-bottom: 12px;">
+                <label class="label-gym" style="font-size: 13px; display: block; margin-bottom: 5px;">Nueva contraseña:</label>
+                <input type="password" [(ngModel)]="nuevaContra" minlength="8" maxlength="15" (keypress)="validarCaracteresSeguros($event)" class="input-gym" placeholder="8 a 15 caracteres" style="width: 100%; padding: 8px;">
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div style="text-align: left; margin-bottom: 12px;">
+                <label class="label-gym" style="font-size: 13px; display: block; margin-bottom: 5px;">Confirmar nueva contraseña:</label>
+                <input type="password" [(ngModel)]="confirmarContra" minlength="8" maxlength="15" (keypress)="validarCaracteresSeguros($event)" class="input-gym" placeholder="Repite la contraseña" style="width: 100%; padding: 8px;">
+            </div>
+
+            <!-- Texto de error en rojo dentro del modal si algo no cumple -->
+            @if (errorNuevaContra) {
+                <p class="texto-rojo" style="font-size: 13px; margin-bottom: 15px; text-align: left;">{{ errorNuevaContra }}</p>
+            }
+
+            <!-- Botones -->
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
+                <button class="btn-gym btn-borde-amarillo" (click)="cerrarModal()" style="cursor: pointer; padding: 10px 20px; width: auto;" type="button">Cancelar</button>
+                <button class="btn-gym btn-negro" (click)="cambiarContrasenaDefinitiva()" style="cursor: pointer; padding: 10px 20px; width: auto;" type="button">Guardar Clave</button>
+            </div>
+        </div>
+    </div>
+}

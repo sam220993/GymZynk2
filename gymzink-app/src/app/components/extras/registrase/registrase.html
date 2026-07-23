@@ -1,4 +1,4 @@
-<br><br>
+<br>
 <div class="tarjeta-gym centrar-tarjeta">
     <div class="card-header bg-white">
         <div class="centrar-texto">
@@ -7,35 +7,48 @@
     </div>
     <br>
     
+    <!-- NOMBRES -->
     <label for="name" class="label-gym">Ingresa tu nombre (Nombres):</label>
-    <input id="name" class="input-gym" placeholder="Ej: Leonardo" [(ngModel)]="nombre">
+    <input id="name" class="input-gym" placeholder="Ej: Leonardo" maxlength="35" [(ngModel)]="nombre" (input)="validarNombre()">
+     @if (errorNombre) { <small style="color: #ff4d4d; display: block;">{{ errorNombre }}</small> }
     <br>
     
+    <!-- APELLIDOS -->
     <label for="surname" class="label-gym">Ingresa tu apellido (Apellidos):</label>
-    <input id="surname" class="input-gym" placeholder="Ej: García" [(ngModel)]="apellido">
+    <input id="surname" class="input-gym" placeholder="Ej: García" maxlength="35" [(ngModel)]="apellido" (input)="validarApellido()">
+     @if (errorApellido) { <small style="color: #ff4d4d; display: block;">{{ errorApellido }}</small> }
     <br>
 
+    <!-- CORREO -->
     <label for="email" class="label-gym">Ingresa un correo:</label>
-    <input id="email" class="input-gym" type="email" placeholder="ejemplo@gmail.com" [(ngModel)]="correo">
+    <input id="email" class="input-gym" type="email" placeholder="ejemplo@gmail.com" maxlength="50" [(ngModel)]="correo" (input)="validarCorreo()">
+     @if (errorCorreo) { <small style="color: #ff4d4d; display: block;">{{ errorCorreo }}</small> }
     <br>
 
+    <!-- TELÉFONO (Solo números, máx 10) -->
     <label for="phone" class="label-gym">Ingresa tu número de teléfono:</label>
-    <input id="phone" class="input-gym" placeholder="Ej: 565655..." [(ngModel)]="telefono">
+    <input id="phone" class="input-gym" placeholder="Ej: 565655..." maxlength="10" [(ngModel)]="telefono" (input)="validarTelefono()" (keypress)="soloNumeros($event)">
+    <small class="centrar-texto" style="color: #888; display: block; margin-top: 2px;">Máximo 10 dígitos (solo números).</small>
+    @if (errorTelefono) {
+        <small style="color: #ff4d4d; display: block; margin-top: 3px;">{{ errorTelefono }}</small>
+    }
     <br>
 
+    <!-- CONTRASEÑA (8 a 15 caracteres, sin caracteres raros) -->
     <label for="password" class="label-gym">Ingresa tu contraseña:</label>
-   <input id="password" class="input-gym" type="password" placeholder="Tu contraseña" [(ngModel)]="contrasena">
-    
-    <div class="centrar-texto">
+    <input id="password" class="input-gym" type="password" placeholder="Tu contraseña" maxlength="15" minlength="8" [(ngModel)]="contrasena" (input)="validarContrasena()">
+    <small class="centrar-texto" style="color: #888; display: block;">Mínimo 8 y máximo 15 caracteres.</small>
+     @if (errorContrasena) { <small class="centrar-texto" style="color: #ff4d4d; display: block;">{{ errorContrasena }}</small> }
+    <div class="centrar-texto" style="margin-top: 15px;">
         <input type="checkbox" id="ofertas">
         <label for="ofertas">Acepto recibir ofertas y novedades.</label>
         <br>
         
-        <input type="checkbox" id="terminos">
+        <input type="checkbox" id="terminos" [(ngModel)]="aceptaTerminos">
         <label for="terminos">
             Acepto los <a style="cursor: pointer; color: blue;">términos y condiciones</a>.
         </label>
     </div>
     <br>
-    <button class="btn-gym btn-negro" (click)="crearCuenta()">Crear cuenta</button>
+    <button class="btn-gym btn-negro" (click)="crearCuenta()" style="cursor: pointer;">Crear cuenta</button>
 </div>

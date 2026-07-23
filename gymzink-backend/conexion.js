@@ -6,7 +6,7 @@ const pool = new Pool({
   user: 'postgres',
   host: 'localhost',
   database: 'GymZink',
-  password: 'root',
+  password: 'AliVU',
   port: 5433,
 });
 

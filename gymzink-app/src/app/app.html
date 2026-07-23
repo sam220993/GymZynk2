@@ -1,13 +1,14 @@
-@if (router.url === '/login' || router.url === '/Registrarse' || router.url === '/Contrasena') {
+@if (router.url === '/' || router.url === '/inicio' || router.url === '/login' || router.url === '/Registrarse' || router.url === '/Contrasena') {
+    <!-- Rutas públicas: Menú sin iniciar sesión -->
     <app-navbar-extras></app-navbar-extras>
 } 
+@else if (router.url.includes('/admin')) {
+    <!-- Rutas de recepcionista: Si la URL tiene "/admin", mostramos el menú de jefe -->
+    <app-navbar-admin></app-navbar-admin>
+} 
 @else {
-    @if (esAdmin) {
-        <app-navbar-admin></app-navbar-admin>
-    } 
-    @else {
-        <app-navbar></app-navbar>
-    }
+    <!-- Rutas de socio: Cualquier otra ruta protegida usa el menú normal -->
+    <app-navbar></app-navbar>
 }
 
 <router-outlet></router-outlet>

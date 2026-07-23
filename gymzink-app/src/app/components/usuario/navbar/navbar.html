@@ -1,5 +1,4 @@
-
-    <header class="encabezado-negro header-flotante">
+<div class="encabezado-negro header-flotante">
         
         <div class="fila-logo">
         
@@ -14,12 +13,12 @@
         <hr>
       <br>
       <nav class="barra-navegacion">
-        <a href="index.html" class="enlace-nav">Inicio</a>
-        <a href="horarios.html" class="enlace-nav">Horarios</a>
-        <a href="rutinas.html" class="enlace-nav">Rutinas recomendadas</a>
-        <a href="membresiauser.html" class="enlace-nav">Membresía</a>
-        <a href="Ajustes.html" class="enlace-nav">Ajustes</a>
-        <a href="ayuda.html" class="enlace-nav">Ayuda</a>
-        <a href="login.html" class="enlace-nav-rojo">Cerrar sesión</a>
+        <a class="enlace-nav" routerLink="/usuario/index">Inicio</a>
+        <a class="enlace-nav" routerLink="/usuario/horarios">Horarios</a>
+        <a class="enlace-nav" routerLink="/usuario/rutinas">Rutinas recomendadas</a>
+        <a class="enlace-nav" routerLink="/usuario/membresiauser">Membresía</a>
+        <a class="enlace-nav" routerLink="/usuario/ajustes">Ajustes</a>
+        <a class="enlace-nav" routerLink="/usuario/ayuda">Ayuda</a>
+        <a  class="enlace-nav" style="cursor: pointer; color: red;" (click)="cerrarSesion()">Cerrar sesión</a>
     </nav>
-    </header>
+</div>

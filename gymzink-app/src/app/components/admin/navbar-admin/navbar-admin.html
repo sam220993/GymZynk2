@@ -1,1 +1,23 @@
-<p>navbar-admin works!</p>
+<div class="encabezado-negro header-flotante">
+        <div class="fila-logo">
+        
+        <h1 class="titulo-gym titulo-acomodado">
+            <span class="texto-blanco">Gym</span><span class="texto-amarillo">Zink</span>
+        </h1>
+        
+        <img src="../img/MonitaF.png" class="imagen-encabezado" alt="Imagen derecha">
+        
+    </div>
+        <br>
+        <hr>
+      <br>
+        <nav class="barra-navegacion">
+            <a class="enlace-nav" routerLink="/admin/index-admin">Inicio</a>
+            <a class="enlace-nav"routerLink="/admin/iventario">Inventario</a>
+            <a class="enlace-nav" routerLink="/admin/usuarios">Usuarios</a>
+            <a class="enlace-nav" routerLink="/admin/venta">Ventanilla</a>
+            <a class="enlace-nav" routerLink="/admin/transacciones">Transaciónes</a>
+            <a class="enlace-nav" routerLink="/admin/Ayuda">Ayuda</a>
+            <a class="enlace-nav-rojo" (click)="cerrarSesion()">Cerrar sesión</a>
+        </nav>
+    </div>

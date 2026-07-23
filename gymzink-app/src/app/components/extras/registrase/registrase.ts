@@ -2,14 +2,15 @@ import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common'; // Vital para usar @if en el HTML
 
 @Component({
-  selector: 'app-registrase', // Ojo: asegúrate de que coincida con el nombre que le dio Angular
-  imports: [FormsModule, RouterModule],
-  templateUrl: './registrase.html'
+  selector: 'app-registrase',
+  imports: [FormsModule, RouterModule, CommonModule],
+  templateUrl: './registrase.html',
+  styleUrl: './registrase.css'
 })
 export class Registrase {
-  // 1. Variables para atrapar todo el formulario
   nombre: string = '';
   apellido: string = '';
   correo: string = '';
@@ -17,10 +18,76 @@ export class Registrase {
   contrasena: string = '';
   aceptaTerminos: boolean = false;
 
+  // Variables para los mensajes de error dinámicos debajo de cada campo
+  errorNombre: string = '';
+  errorApellido: string = '';
+  errorCorreo: string = '';
+  errorTelefono: string = '';
+  errorContrasena: string = '';
+
   constructor(private router: Router, private http: HttpClient) {}
 
- crearCuenta() {
-    if (!this.nombre || !this.apellido || !this.correo || !this.contrasena) {
+  // 1. Validaciones en tiempo real mientras el usuario escribe
+  validarNombre() {
+    const regexPeligrosos = /[<>'";]/;
+    if (regexPeligrosos.test(this.nombre)) {
+      this.errorNombre = 'No se permiten caracteres especiales (<, >, \', ", ;).';
+    } else {
+      this.errorNombre = '';
+    }
+  }
+
+  validarApellido() {
+    const regexPeligrosos = /[<>'";]/;
+    if (regexPeligrosos.test(this.apellido)) {
+      this.errorApellido = 'No se permiten caracteres especiales (<, >, \', ", ;).';
+    } else {
+      this.errorApellido = '';
+    }
+  }
+
+  validarCorreo() {
+    const regexCorreo = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.com$/;
+    if (this.correo.length > 0 && !regexCorreo.test(this.correo)) {
+      this.errorCorreo = 'El correo debe ser válido, contener "@" y terminar en ".com".';
+    } else {
+      this.errorCorreo = '';
+    }
+  }
+
+  validarTelefono() {
+    // Si escribe algo que no sea número o pasa de 10 dígitos
+    if (this.telefono.length > 0 && this.telefono.length < 10) {
+      this.errorTelefono = 'El teléfono debe tener exactamente 10 dígitos.';
+    } else {
+      this.errorTelefono = '';
+    }
+  }
+
+  soloNumeros(event: KeyboardEvent) {
+    const charCode = event.key;
+    if (charCode < '0' || charCode > '9') {
+      event.preventDefault();
+      this.errorTelefono = 'Solo se permiten números.';
+    } else {
+      this.errorTelefono = '';
+    }
+  }
+
+  validarContrasena() {
+    const regexPeligrosos = /[<>'";]/;
+    if (regexPeligrosos.test(this.contrasena)) {
+      this.errorContrasena = 'No se permiten caracteres especiales (<, >, \', ", ;).';
+    } else if (this.contrasena.length > 0 && (this.contrasena.length < 8 || this.contrasena.length > 15)) {
+      this.errorContrasena = 'La contraseña necesita mínimo 8 y máximo 15 caracteres.';
+    } else {
+      this.errorContrasena = '';
+    }
+  }
+
+  // 2. Función principal de envío
+  crearCuenta() {
+    if (!this.nombre || !this.apellido || !this.correo || !this.telefono || !this.contrasena) {
       alert('Por favor, llena todos los campos obligatorios.');
       return;
     }
@@ -29,14 +96,19 @@ export class Registrase {
       return;
     }
 
-    // 1. Filtro del Profesor para el correo
+    // Validación final por si quedó algún error pendiente
+    if (this.errorNombre || this.errorApellido || this.errorCorreo || this.errorTelefono || this.errorContrasena) {
+      alert('Por favor corrige los errores marcados en rojo antes de continuar.');
+      return;
+    }
+
+    // Filtros de seguridad del profesor aplicados al vuelo
     const regexCorreo = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.com$/;
     if (!regexCorreo.test(this.correo)) {
       alert('Error: El correo debe ser válido, contener "@" y terminar en ".com".');
       return;
     }
 
-    // 2. Filtro de Seguridad contra caracteres especiales para todos los campos de texto
     const regexPeligrosos = /[<>'";]/;
     if (
       regexPeligrosos.test(this.nombre) || 
@@ -55,7 +127,7 @@ export class Registrase {
       contrasena: this.contrasena
     };
 
-    // Petición al servidor (Se queda exactamente igual)
+    // Petición al servidor
     this.http.post<any>('http://localhost:3000/api/registro', nuevoSocio).subscribe({
       next: (respuesta) => {
         alert('¡Cuenta creada con éxito! Ahora puedes iniciar sesión.');

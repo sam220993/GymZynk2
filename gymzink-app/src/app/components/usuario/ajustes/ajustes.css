@@ -1,0 +1,70 @@
+/* Ocultar el ícono nativo de ver contraseña que ponen los navegadores (Edge / Chrome) */
+/* ==========================================
+   ESTILOS DE MODALES PARA AJUSTES
+   ========================================== */
+
+.modal-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fondo semi-transparente oscuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Asegura que esté por encima de cualquier otro elemento */
+}
+
+.modal-tarjeta {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    animation: aparecerModal 0.2s ease-in-out;
+}
+
+.modal-titulo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.modal-texto {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 20px;
+}
+
+.modal-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Animación suave al abrir el modal */
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.input-password-limpio::-ms-reveal,
+.input-password-limpio::-ms-clear {
+  display: none;
+}
+
+.input-password-limpio::-webkit-contacts-auto-fill-button,
+.input-password-limpio::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+}

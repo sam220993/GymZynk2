@@ -15,7 +15,7 @@
         <br>
         <div class="mb-3">
             <label for="password" class="label-gym">Ingresa tu contraseña:</label>
-           <input id="password" class="input-gym" type="password" placeholder="Contraseña" [(ngModel)]="contrasena">
+           <input id="password" class="input-gym" type="password" placeholder="Contraseña" maxlength="15" minlength="8" requiered [(ngModel)]="contrasena">
             
             <div class="form-text" routerLink="/Registrarse" style="cursor: pointer; color: blue;">
                 <div class="centrar-texto">
