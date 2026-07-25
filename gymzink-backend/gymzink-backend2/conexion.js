@@ -5,9 +5,9 @@ const { Pool } = require('pg');
 const pool = new Pool({
   user: 'postgres',
   host: 'localhost',
-  database: 'GymZink',
+  database: 'GymZynk',
   password: 'root',
-  port: 5433,
+  port: 5432,
 });
 
 pool.connect()

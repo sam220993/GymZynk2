@@ -45,11 +45,19 @@ export class Login {
       contrasena: this.contrasena
     };
 
-    // Petición al servidor (Se queda exactamente igual)
+ // Petición al servidor
     this.http.post<any>('http://localhost:3000/api/login', datosLogin).subscribe({
       next: (respuesta) => {
         if (respuesta.exito) {
-          localStorage.setItem('gymzink_user', JSON.stringify(respuesta.usuario));
+          
+          // 1. Guardamos el objeto usuario en una variable
+          const usuarioData = respuesta.usuario;
+          
+          // 2. ¡LE INYECTAMOS EL ROL ANTES DE GUARDARLO!
+          usuarioData.rol = respuesta.rol;
+          
+          // 3. Ahora sí, lo guardamos en el localStorage completo
+          localStorage.setItem('gymzink_user', JSON.stringify(usuarioData));
           
           if (respuesta.rol === 'admin') {
             this.router.navigate(['/admin/index-admin']);
